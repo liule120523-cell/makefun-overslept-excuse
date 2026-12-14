@@ -13,10 +13,17 @@ LINE = (
 )
 
 
+def check(line: str) -> str:
+    """Return the line unchanged, or raise if it breaks the contest rules."""
+    if "\n" in line:
+        raise ValueError("the excuse must stay on one line")
+    if len(line) > 120:
+        raise ValueError(f"the excuse is {len(line)} characters, over the 120 limit")
+    return line
+
+
 def main() -> None:
-    assert "\n" not in LINE, "the excuse must stay on one line"
-    assert len(LINE) <= 120, f"the excuse is {len(LINE)} characters, over the 120 limit"
-    print(LINE)
+    print(check(LINE))
 
 
 if __name__ == "__main__":
